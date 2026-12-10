@@ -9,11 +9,11 @@
    Voluntary figures are 2024 transaction data from Ecosystem Marketplace SOVCM 2025,
    published 29 May 2025. They are annual averages, not live prices, and are dated as such. */
 window.SIFR_MARKET = {
-  updated: "2026-12-07",
+  updated: "2026-12-10",
   mode: "reference",
   note: "Reference benchmarks from named public sources. EUA is a live compliance price. Voluntary figures are 2024 annual transaction averages from Ecosystem Marketplace, not live quotes.",
   prices: [
-    { sym:"EUA", label:"EU Allowance (EU ETS)", value:"€85.34", change:"+1.2% d, vs €84.34/t", dir:"up", basis:"Prestige Business Solutions, EUA Dec 2026 close", asof:"2026-12-03", src:"https://www.prestigebusiness.energy/marketreports/energy-market-update04-dec2026" },
+    { sym:"EUA", label:"EU Allowance (EU ETS)", value:"€81.79", change:"-1.6% d, vs €83.10/t", dir:"dn", basis:"Prestige Business Solutions, EUA Dec 2026 close", asof:"2026-12-08", src:"https://www.prestigebusiness.energy/marketreports/energy-market-update09-dec2026" },
     { sym:"NBS-ARR", label:"Nature-based removal (ARR)", value:"$20.44", change:"+19%", dir:"up", basis:"EM SOVCM 2025", asof:"2024", src:"https://www.ecosystemmarketplace.com/publications/2025-state-of-the-voluntary-carbon-market-sovcm/" },
     { sym:"NBS-AVOID", label:"Reduction / avoidance credits", value:"$4.05", change:"-13%", dir:"dn", basis:"EM SOVCM 2025", asof:"2024", src:"https://www.ecosystemmarketplace.com/publications/2025-state-of-the-voluntary-carbon-market-sovcm/" },
     { sym:"REM-PREM", label:"Removals premium vs reductions", value:"+381%", change:"was +245%", dir:"up", basis:"EM SOVCM 2025", asof:"2024", src:"https://www.ecosystemmarketplace.com/publications/2025-state-of-the-voluntary-carbon-market-sovcm/" },
