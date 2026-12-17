@@ -90,6 +90,29 @@ const CORRECTED_LITERALS = [
   { bad: 'Nations tracked', requires: '>12<', why: 'coverage is 12 countries, not 14' },
 ];
 
+/* The dashboard's right-hand "Soil Carbon / MENA Deep Intelligence" panel, removed 17 Dec 2026.
+ * It showed "8.4M tCO2e SOC monitored, YTD, across 14 countries", a per-country "tracked
+ * pipeline" (Saudi Arabia 3.2M, UAE 1.8M, Oman 1.1M, Egypt 0.9M, Jordan 0.4M), an NDVI reading
+ * of 0.42, an "indicative" market-interest bar chart, and an unused SOIL-AE price array.
+ * None had a source. Sifr has no field measurements and no MRV pipeline, and coverage is 12
+ * countries. The gate missed it because it only knew the 8 Jul fabrications by name, so these
+ * patterns describe the panel's shape as well as its words. */
+const REMOVED_SOIL_PANEL = [
+  { re: /Total\s+SOC\s+Monitored/i,                 why: 'Sifr monitors no soil organic carbon' },
+  { re: /(?<![$€£\d.])\b8\.4\s?M\b/,                  why: 'the invented "8.4M tCO2e monitored" headline' },
+  { re: /across\s+14\s+countries/i,                 why: 'coverage is 12 countries, not 14' },
+  { re: /tracked\s+pipeline\s+by\s+country/i,       why: 'Sifr tracks no soil carbon pipeline; the per-country tonnages were invented' },
+  { re: /MENA\s+deep\s+intelligence/i,              why: 'header of the removed soil panel' },
+  { re: /carbon\s+market\s+interest/i,              why: 'the "indicative" interest chart had no data behind it' },
+  { re: /NDVI[\s\S]{0,120}?\b0\.\d{2}\b/,           why: 'an NDVI reading is a satellite measurement Sifr does not make' },
+  { re: /['"]SOIL-[A-Z]{2,}['"]/,                   why: 'invented soil credit price symbol (was SOIL-AE at 24.80)' },
+  { re: /['"]VCS-MENA['"]/,                         why: 'invented price symbol (was VCS-MENA at 18.20)' },
+  // Shape of the panel: a hardcoded number inside its metric, progress or geo-cell widgets,
+  // or a bar chart whose heights are typed into the HTML rather than computed from data.
+  { re: /class="[^"]*\b(?:soil-m-value|prog-val|geo-cell-val)\b[^"]*"[^>]*>[^<]*\d/, why: 'hardcoded figure in a soil panel widget' },
+  { re: /class="bar"\s+style="height:\s*\d/,       why: 'bar chart with hand-typed heights and no data source' },
+];
+
 /* ------------------------------------------------------------------ *
  * 2. market-data.js  -- every value needs a named source and a URL.
  * ------------------------------------------------------------------ */
@@ -213,6 +236,11 @@ const CORRECTED_LITERALS = [
 
     FALSE_CAPABILITIES.forEach((re) => {
       if (re.test(txt)) fail(f, `claims a measurement capability Sifr does not have (matched ${re}).`);
+    });
+
+    REMOVED_SOIL_PANEL.forEach((c) => {
+      const m = txt.match(c.re);
+      if (m) fail(f, `contains "${m[0].replace(/\s+/g, ' ').slice(0, 60)}" from the soil panel removed on 17 Dec 2026: ${c.why}. Source it or leave it out.`);
     });
 
     // Prose, JSON-LD and stat tiles carry copies of the data. Stale copies are still lies.
