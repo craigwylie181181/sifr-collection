@@ -117,6 +117,56 @@ const cases = [
     name: 'broken JSON-LD in research.html',
     mutate: (d) => edit(d, 'research.html', (t) => t.replace('{"@type":"Question"', '{"@type":Question', 1)),
   },
+  // The dashboard soil panel removed on 17 Dec 2026. One case per pattern, so each rule
+  // is shown to work on its own and not only because a neighbour fired.
+  {
+    name: 'soil panel: "Total SOC Monitored" label',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="soil-m-label">Total SOC Monitored</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: 8.4M headline in a plain stat tile',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="stat-value">8.4M</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: "across 14 countries" on the Arabic homepage',
+    mutate: (d) => edit(d, 'ar.html', (t) => t.replace('<title>', '<!-- tCO2e across 14 countries -->\n<title>')),
+  },
+  {
+    name: 'soil panel: "Tracked pipeline by country" heading',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('<title>', '<!-- Tracked pipeline by country -->\n<title>')),
+  },
+  {
+    name: 'soil panel: per-country tonnage in a progress row (Saudi Arabia 3.2M)',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="prog-header"><span class="prog-name">Saudi Arabia</span><span class="prog-val">3.2M tCO₂e</span></div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: NDVI reading in a table cell',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <table><tr><td>NDVI</td><td>0.42</td></tr></table>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: hardcoded figure in a geo cell',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="geo-cell-val" style="color:red">0.1-0.5</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: "MENA carbon market interest" chart title',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="chart-title">MENA carbon market interest</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: bar chart with hand-typed heights',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="bar" style="height:30%"></div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: "MENA Deep Intelligence" header',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="soil-sub">MENA DEEP INTELLIGENCE</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: SOIL-AE price array in a script',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('  // Subtle ticker price update', "  const prices = [{el: null, base: 24.80, sym: 'SOIL-AE'}];\n  // Subtle ticker price update")),
+  },
+  {
+    name: 'soil panel: VCS-MENA price symbol',
+    mutate: (d) => edit(d, 'market-data.js', (t) => t + '\n// sym:"VCS-MENA"\n'),
+  },
 ];
 
 // Baseline: the real repo must pass, otherwise every result below is meaningless.

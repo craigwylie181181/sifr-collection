@@ -569,39 +569,6 @@
   .sidebar-right::-webkit-scrollbar { width: 3px; }
   .sidebar-right::-webkit-scrollbar-thumb { background: var(--border-bright); }
 
-  /* Soil Carbon Section */
-  .soil-header {
-    padding: 12px 14px 10px;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(135deg, rgba(201,162,39,0.08) 0%, transparent 100%);
-  }
-  .soil-title {
-    font-family: var(--display);
-    font-size: 16px;
-    letter-spacing: 0.06em;
-    color: var(--accent-gold);
-    margin-bottom: 2px;
-  }
-  .soil-sub { font-size: 9px; color: var(--text-muted); letter-spacing: 0.1em; }
-
-  .soil-metric {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-  }
-  .soil-m-label { font-size: 8px; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
-  .soil-m-value { font-size: 20px; font-weight: 600; color: var(--accent-gold); line-height: 1; }
-  .soil-m-unit { font-size: 9px; color: var(--text-secondary); margin-top: 2px; }
-
-  /* Progress bars */
-  .progress-group { padding: 10px 14px; border-bottom: 1px solid var(--border); }
-  .progress-item { margin-bottom: 10px; }
-  .progress-item:last-child { margin-bottom: 0; }
-  .prog-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .prog-name { font-size: 9px; color: var(--text-secondary); }
-  .prog-val { font-size: 9px; color: var(--text-primary); font-weight: 600; }
-  .prog-bar { height: 3px; background: var(--border); overflow: hidden; }
-  .prog-fill { height: 100%; transition: width 1.5s ease; }
-
   /* Country allocations */
   .country-list { }
   .country-row {
@@ -643,29 +610,6 @@
   .tag-market { background: rgba(82,168,126,0.12); color: var(--accent-green); }
   .tag-policy { background: rgba(0,180,216,0.12); color: var(--accent-blue); }
   .tag-project { background: rgba(245,166,35,0.12); color: var(--accent-amber); }
-
-  /* Chart area */
-  .mini-chart { padding: 10px 14px; border-bottom: 1px solid var(--border); }
-  .chart-title { font-size: 8px; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; }
-  .chart-bars { display: flex; gap: 3px; align-items: flex-end; height: 50px; }
-  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .bar { width: 100%; background: var(--accent-green); opacity: 0.7; min-height: 2px; border-radius: 1px 1px 0 0; }
-  .bar-label { font-size: 7px; color: var(--text-muted); }
-
-  /* Geospatial Panel */
-  .geo-panel { padding: 10px 14px; border-bottom: 1px solid var(--border); }
-  .geo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-  .geo-cell {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 8px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .geo-cell:hover { border-color: var(--accent-green); }
-  .geo-cell-label { font-size: 7px; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
-  .geo-cell-val { font-size: 13px; font-weight: 600; }
-  .geo-cell-unit { font-size: 8px; color: var(--text-muted); }
 
   /* Divider */
   .section-divider {
@@ -1030,87 +974,6 @@
 
   <!-- RIGHT SIDEBAR -->
   <div class="sidebar-right">
-    <!-- Soil Carbon Deep Dive -->
-    <div class="soil-header">
-      <div class="soil-title">SOIL CARBON</div>
-      <div class="soil-sub">MENA DEEP INTELLIGENCE</div>
-    </div>
-
-    <div class="soil-metric">
-      <div class="soil-m-label">Total SOC Monitored</div>
-      <div class="soil-m-value">8.4M</div>
-      <div class="soil-m-unit">tCO₂e · YTD · Across 14 Countries</div>
-    </div>
-
-    <div class="progress-group">
-      <div class="chart-title">Tracked pipeline by country</div>
-      <div class="progress-item">
-        <div class="prog-header"><span class="prog-name">🇸🇦 Saudi Arabia</span><span class="prog-val" style="color:var(--accent-gold)">3.2M tCO₂e</span></div>
-        <div class="prog-bar"><div class="prog-fill" style="width:82%;background:var(--accent-gold)"></div></div>
-      </div>
-      <div class="progress-item">
-        <div class="prog-header"><span class="prog-name">🇦🇪 UAE</span><span class="prog-val" style="color:var(--accent-gold)">1.8M tCO₂e</span></div>
-        <div class="prog-bar"><div class="prog-fill" style="width:46%;background:var(--accent-gold)"></div></div>
-      </div>
-      <div class="progress-item">
-        <div class="prog-header"><span class="prog-name">🇴🇲 Oman</span><span class="prog-val" style="color:var(--accent-gold)">1.1M tCO₂e</span></div>
-        <div class="prog-bar"><div class="prog-fill" style="width:28%;background:var(--accent-gold)"></div></div>
-      </div>
-      <div class="progress-item">
-        <div class="prog-header"><span class="prog-name">🇪🇬 Egypt</span><span class="prog-val" style="color:var(--accent-gold)">0.9M tCO₂e</span></div>
-        <div class="prog-bar"><div class="prog-fill" style="width:23%;background:var(--accent-gold)"></div></div>
-      </div>
-      <div class="progress-item">
-        <div class="prog-header"><span class="prog-name">🇯🇴 Jordan</span><span class="prog-val" style="color:var(--accent-gold)">0.4M tCO₂e</span></div>
-        <div class="prog-bar"><div class="prog-fill" style="width:10%;background:var(--accent-gold)"></div></div>
-      </div>
-    </div>
-
-    <!-- Geospatial Data Panel -->
-    <div class="geo-panel">
-      <div class="chart-title">Geospatial Layers</div>
-      <div class="geo-grid">
-        <div class="geo-cell">
-          <div class="geo-cell-label">Restoration</div>
-          <div class="geo-cell-val" style="color:var(--accent-gold);font-size:18px">0.1-0.5</div>
-          <div class="geo-cell-unit">tC/ha/yr · dryland</div>
-        </div>
-        <div class="geo-cell">
-          <div class="geo-cell-label">Resolution</div>
-          <div class="geo-cell-val" style="color:var(--accent-blue)">10m</div>
-          <div class="geo-cell-unit">Sentinel-2 pixel</div>
-        </div>
-        <div class="geo-cell">
-          <div class="geo-cell-label">NDVI</div>
-          <div class="geo-cell-val" style="color:var(--accent-green)">0.42</div>
-          <div class="geo-cell-unit">Veg index · arid</div>
-        </div>
-        <div class="geo-cell">
-          <div class="geo-cell-label">Methodology</div>
-          <div class="geo-cell-val" style="color:var(--accent-gold);font-size:18px">VM0042</div>
-          <div class="geo-cell-unit">Verra soil carbon</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Trend Chart -->
-    <div class="mini-chart">
-      <div class="chart-title">MENA carbon market interest · indicative</div>
-      <div class="chart-bars">
-        <div class="bar-wrap"><div class="bar" style="height:30%;background:var(--accent-gold);opacity:0.5"></div><div class="bar-label">Jun</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:38%;background:var(--accent-gold);opacity:0.55"></div><div class="bar-label">Jul</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:42%;background:var(--accent-gold);opacity:0.6"></div><div class="bar-label">Aug</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:48%;background:var(--accent-gold);opacity:0.65"></div><div class="bar-label">Sep</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:55%;background:var(--accent-gold);opacity:0.7"></div><div class="bar-label">Oct</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:60%;background:var(--accent-gold);opacity:0.75"></div><div class="bar-label">Nov</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:65%;background:var(--accent-gold);opacity:0.8"></div><div class="bar-label">Dec</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:70%;background:var(--accent-gold);opacity:0.85"></div><div class="bar-label">Jan</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:74%;background:var(--accent-gold);opacity:0.9"></div><div class="bar-label">Feb</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:79%;background:var(--accent-gold);opacity:0.95"></div><div class="bar-label">Mar</div></div>
-        <div class="bar-wrap"><div class="bar" style="height:85%;background:var(--accent-gold)"></div><div class="bar-label" style="color:var(--accent-gold)">Apr</div></div>
-      </div>
-    </div>
-
     <!-- News Feed -->
     <div class="section-divider">Regional Intelligence <span id="newsAsof" style="float:right;color:var(--text-muted);font-size:8px;letter-spacing:0.08em"></span></div>
     <div id="rightNews"></div>
@@ -1218,21 +1081,6 @@
     n.addEventListener('click', function() {
       document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
       this.classList.add('active');
-    });
-  });
-
-  // Simulate live price flicker
-  const prices = [
-    {el: null, base: 18.20, sym: 'VCS-MENA'},
-    {el: null, base: 24.80, sym: 'SOIL-AE'},
-  ];
-
-  // Animate progress bars on load
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.prog-fill').forEach(bar => {
-      const w = bar.style.width;
-      bar.style.width = '0';
-      setTimeout(() => { bar.style.width = w; }, 300);
     });
   });
 
