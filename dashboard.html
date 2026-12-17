@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sifr Terminal | MENA Carbon Intelligence</title>
-<meta name="description" content="The Sifr Terminal: reference prices, project map, soil and geospatial data for the MENA carbon market. Information only, not a trading venue.">
+<meta name="description" content="The Sifr Terminal: reference prices, project map, policy and registry data for the MENA carbon market. Information only, not a trading venue.">
 <link rel="canonical" href="https://sifrcollection.com/dashboard">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sifr Collection">
 <meta property="og:title" content="Sifr Terminal | MENA Carbon Intelligence">
-<meta property="og:description" content="Reference prices, project map, soil and geospatial data for the MENA carbon market. Information only.">
+<meta property="og:description" content="Reference prices, project map, policy and registry data for the MENA carbon market. Information only.">
 <meta property="og:url" content="https://sifrcollection.com/dashboard">
 <meta property="og:image" content="https://sifrcollection.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -916,19 +916,16 @@
 
         <!-- GEOSPATIAL -->
         <div class="tab-pane" id="tab-geo">
-          <table class="data-table">
-            <thead>
-              <tr><th>Data layer</th><th>Source</th><th>Resolution</th><th>Coverage</th><th>Cadence</th><th>Use</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="sym">Soil organic carbon</td><td>Sentinel-2 + field</td><td>10m</td><td>MENA region</td><td>Seasonal</td><td>Baseline &amp; trajectory</td></tr>
-              <tr><td class="sym">Vegetation (NDVI)</td><td>Sentinel-2</td><td>10m</td><td>MENA region</td><td>Monthly</td><td>Biomass &amp; change</td></tr>
-              <tr><td class="sym">Above-ground biomass</td><td>Sentinel-1 + Landsat</td><td>10-30m</td><td>MENA region</td><td>Annual</td><td>Stock estimate</td></tr>
-              <tr><td class="sym">Land cover change</td><td>Landsat archive</td><td>30m</td><td>Multi-decade</td><td>Annual</td><td>Degradation flags</td></tr>
-              <tr><td class="sym">MRV data products</td><td>Verra VM0042 / GS</td><td>Project</td><td>Per project</td><td>On cycle</td><td>Verification support</td></tr>
-            </tbody>
-          </table>
-          <div style="padding:10px 14px;font-size:10px;color:var(--text-muted)">Layers describe Sifr's geospatial data scope. Figures are methodology-level, not live readings.</div>
+          <div style="padding:24px 16px;max-width:760px">
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.7">
+              <strong style="color:var(--accent-gold)">No geospatial data published.</strong><br><br>
+              Sifr does not process satellite imagery and does not produce soil carbon, vegetation (NDVI),
+              biomass or land cover layers. This tab previously listed Sentinel-2, Landsat and "MRV data
+              products" as Sifr's own data layers. Sifr has no such layers, so the list was removed on
+              17 December 2026.<br><br>
+              The satellite view on the map is Esri's World Imagery basemap, shown for orientation only.
+            </div>
+          </div>
         </div>
 
         <!-- AUCTIONS / EXCHANGES -->
@@ -1084,15 +1081,6 @@
     });
   });
 
-  // Subtle ticker price update
-  setInterval(() => {
-    document.querySelectorAll('.market-item').forEach(item => {
-      if (Math.random() > 0.8) {
-        item.style.background = 'rgba(82,168,126,0.04)';
-        setTimeout(() => { item.style.background = ''; }, 400);
-      }
-    });
-  }, 2000);
 </script>
 
 <!-- Project detail panel -->

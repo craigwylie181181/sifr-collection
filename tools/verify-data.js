@@ -68,6 +68,14 @@ const FALSE_CAPABILITIES = [
   /Sifr\s+tracks\s+soil\s+organic\s+carbon\s+using/i,
   /Soil organic carbon and vegetation data draw on Sentinel-2/i,
   /our\s+(satellite|MRV)\s+(pipeline|measurements)/i,
+  // Removed 17 Dec 2026: copy that sold satellite, NDVI, biomass and MRV data Sifr never had.
+  /soil\s+(and|&amp;|&)\s+geospatial\s+(data|layers)/i,
+  /Satellite-derived\s+soil/i,
+  /Sentinel-2\s*\+\s*field/i,
+  /Sifr's\s+geospatial\s+data\s+scope/i,
+  /MRV-grade/i,
+  /\d+m\s+resolution\s+biomass/i,
+  /بيانات\s+(?:لل|ال)تربة\s+والاستشعار/,
 ];
 
 /* Price reporting agencies whose individual prices may not be republished without a licence. */
@@ -77,6 +85,11 @@ const LICENSED_PRAS = ['Argus', 'Platts', 'S&P Global Commodity Insights', 'OPIS
  * well as the data files, which is why the first pass of this gate missed them. If any string
  * below reappears, a stale copy has been reintroduced somewhere the data files do not reach. */
 const CORRECTED_LITERALS = [
+  // 17 Dec 2026: the dryland rate was cited to Lal (2004), whose abstract gives no such range.
+  // Lal (2013), Carbon Management, gives 50 to 500 kg C/ha/yr on grazing land.
+  { bad: 'Lal (2004)',      why: 'does not give the dryland rate; cite Lal (2013), 50 to 500 kg C/ha/yr on grazing land' },
+  { bad: 'Lal, 2004',       why: 'as above' },
+  { bad: '0.1 to 0.5 tonnes', why: 'Lal (2013) gives 0.05 to 0.5 t C/ha/yr on grazing land' },
   { bad: '$107',           why: 'MEA VCM 2023 figure could not be verified; use $173.2M (2025, Grand View Research)' },
   { bad: '27% a year',     why: 'unsourced CAGR; Grand View gives 22.6% CAGR 2026-2033' },
   { bad: '~27% CAGR',      why: 'as above' },
@@ -270,6 +283,12 @@ const REMOVED_SOIL_PANEL = [
   if (!/src="market-data\.js"/.test(idx)) fail('index.html', 'does not load market-data.js but displays reference prices');
   const priceRowLiterals = idx.match(/class="pr-price[^"]*">\s*[$€]/g);
   if (priceRowLiterals) fail('index.html', `${priceRowLiterals.length} hardcoded price literal(s) in .pr-price. Render from SIFR_MARKET instead.`);
+
+  // Random numbers on a page are how fake "live" activity gets made. Sifr shows reference data,
+  // not a feed, so nothing on the site has a reason to call Math.random (removed 17 Dec 2026).
+  files.forEach((f) => {
+    if (/Math\.random\s*\(/.test(read(f))) fail(f, 'calls Math.random. Do not simulate live market activity; Sifr shows dated reference data.');
+  });
 
   // Any tC/ha figure outside the schematic is a measurement claim.
   files.forEach((f) => {

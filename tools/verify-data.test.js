@@ -40,6 +40,39 @@ function edit(dir, file, fn) {
 }
 
 const cases = [
+  // Capability claims, the wrong citation and the fake "live" flicker, removed 17 Dec 2026.
+  {
+    name: 'claims: "soil and geospatial data" back in the homepage hero',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('project tracking, and policy intelligence for carbon across', 'project tracking, and soil and geospatial data for carbon across')),
+  },
+  {
+    name: 'claims: satellite-derived soil carbon service card',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('<title>', '<!-- Satellite-derived soil organic carbon and vegetation data -->\n<title>')),
+  },
+  {
+    name: 'claims: Geospatial tab row "Sentinel-2 + field"',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('<strong style="color:var(--accent-gold)">No geospatial data published.</strong>', '<table><tr><td>Soil organic carbon</td><td>Sentinel-2 + field</td></tr></table>')),
+  },
+  {
+    name: 'claims: "MRV-grade" data products',
+    mutate: (d) => edit(d, 'methodology.html', (t) => t.replace('<title>', '<!-- pixel-level uncertainty for MRV-grade data products -->\n<title>')),
+  },
+  {
+    name: 'claims: Arabic "soil and remote sensing data"',
+    mutate: (d) => edit(d, 'ar.html', (t) => t.replace('ومعلومات السياسات في مكان واحد.', 'ومعلومات السياسات، وبيانات التربة والاستشعار عن بُعد في مكان واحد.')),
+  },
+  {
+    name: 'citation: dryland rate cited to Lal (2004) again',
+    mutate: (d) => edit(d, 'methodology.html', (t) => t.replace('<title>', '<!-- per Lal (2004) -->\n<title>')),
+  },
+  {
+    name: 'citation: "0.1 to 0.5 tonnes" rate restored',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('roughly <strong>0.05 to 0.5 tonnes', 'roughly <strong>0.1 to 0.5 tonnes')),
+  },
+  {
+    name: 'fake live activity: random flicker on market tiles',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('</body>', '<script>setInterval(()=>{ if (Math.random() > 0.8) {} }, 2000);</script>\n</body>')),
+  },
   {
     name: 'unsourced price row (the original "~3x CCP premium")',
     mutate: (d) => edit(d, 'market-data.js', (t) => t.replace(
@@ -161,7 +194,7 @@ const cases = [
   },
   {
     name: 'soil panel: SOIL-AE price array in a script',
-    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('  // Subtle ticker price update', "  const prices = [{el: null, base: 24.80, sym: 'SOIL-AE'}];\n  // Subtle ticker price update")),
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('</body>', "<script>const prices = [{el: null, base: 24.80, sym: 'SOIL-AE'}];</script>\n</body>")),
   },
   {
     name: 'soil panel: VCS-MENA price symbol',
