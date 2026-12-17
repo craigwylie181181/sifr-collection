@@ -40,6 +40,39 @@ function edit(dir, file, fn) {
 }
 
 const cases = [
+  // Capability claims, the wrong citation and the fake "live" flicker, removed 17 Dec 2026.
+  {
+    name: 'claims: "soil and geospatial data" back in the homepage hero',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('project tracking, and policy intelligence for carbon across', 'project tracking, and soil and geospatial data for carbon across')),
+  },
+  {
+    name: 'claims: satellite-derived soil carbon service card',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('<title>', '<!-- Satellite-derived soil organic carbon and vegetation data -->\n<title>')),
+  },
+  {
+    name: 'claims: Geospatial tab row "Sentinel-2 + field"',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('<strong style="color:var(--accent-gold)">No geospatial data published.</strong>', '<table><tr><td>Soil organic carbon</td><td>Sentinel-2 + field</td></tr></table>')),
+  },
+  {
+    name: 'claims: "MRV-grade" data products',
+    mutate: (d) => edit(d, 'methodology.html', (t) => t.replace('<title>', '<!-- pixel-level uncertainty for MRV-grade data products -->\n<title>')),
+  },
+  {
+    name: 'claims: Arabic "soil and remote sensing data"',
+    mutate: (d) => edit(d, 'ar.html', (t) => t.replace('ومعلومات السياسات في مكان واحد.', 'ومعلومات السياسات، وبيانات التربة والاستشعار عن بُعد في مكان واحد.')),
+  },
+  {
+    name: 'citation: dryland rate cited to Lal (2004) again',
+    mutate: (d) => edit(d, 'methodology.html', (t) => t.replace('<title>', '<!-- per Lal (2004) -->\n<title>')),
+  },
+  {
+    name: 'citation: "0.1 to 0.5 tonnes" rate restored',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('roughly <strong>0.05 to 0.5 tonnes', 'roughly <strong>0.1 to 0.5 tonnes')),
+  },
+  {
+    name: 'fake live activity: random flicker on market tiles',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('</body>', '<script>setInterval(()=>{ if (Math.random() > 0.8) {} }, 2000);</script>\n</body>')),
+  },
   {
     name: 'unsourced price row (the original "~3x CCP premium")',
     mutate: (d) => edit(d, 'market-data.js', (t) => t.replace(
@@ -116,6 +149,56 @@ const cases = [
   {
     name: 'broken JSON-LD in research.html',
     mutate: (d) => edit(d, 'research.html', (t) => t.replace('{"@type":"Question"', '{"@type":Question', 1)),
+  },
+  // The dashboard soil panel removed on 17 Dec 2026. One case per pattern, so each rule
+  // is shown to work on its own and not only because a neighbour fired.
+  {
+    name: 'soil panel: "Total SOC Monitored" label',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="soil-m-label">Total SOC Monitored</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: 8.4M headline in a plain stat tile',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="stat-value">8.4M</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: "across 14 countries" on the Arabic homepage',
+    mutate: (d) => edit(d, 'ar.html', (t) => t.replace('<title>', '<!-- tCO2e across 14 countries -->\n<title>')),
+  },
+  {
+    name: 'soil panel: "Tracked pipeline by country" heading',
+    mutate: (d) => edit(d, 'index.html', (t) => t.replace('<title>', '<!-- Tracked pipeline by country -->\n<title>')),
+  },
+  {
+    name: 'soil panel: per-country tonnage in a progress row (Saudi Arabia 3.2M)',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="prog-header"><span class="prog-name">Saudi Arabia</span><span class="prog-val">3.2M tCO₂e</span></div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: NDVI reading in a table cell',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <table><tr><td>NDVI</td><td>0.42</td></tr></table>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: hardcoded figure in a geo cell',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="geo-cell-val" style="color:red">0.1-0.5</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: "MENA carbon market interest" chart title',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="chart-title">MENA carbon market interest</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: bar chart with hand-typed heights',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="bar" style="height:30%"></div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: "MENA Deep Intelligence" header',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('    <!-- News Feed -->', '    <div class="soil-sub">MENA DEEP INTELLIGENCE</div>\n    <!-- News Feed -->')),
+  },
+  {
+    name: 'soil panel: SOIL-AE price array in a script',
+    mutate: (d) => edit(d, 'dashboard.html', (t) => t.replace('</body>', "<script>const prices = [{el: null, base: 24.80, sym: 'SOIL-AE'}];</script>\n</body>")),
+  },
+  {
+    name: 'soil panel: VCS-MENA price symbol',
+    mutate: (d) => edit(d, 'market-data.js', (t) => t + '\n// sym:"VCS-MENA"\n'),
   },
 ];
 

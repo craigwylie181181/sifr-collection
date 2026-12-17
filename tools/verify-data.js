@@ -68,6 +68,14 @@ const FALSE_CAPABILITIES = [
   /Sifr\s+tracks\s+soil\s+organic\s+carbon\s+using/i,
   /Soil organic carbon and vegetation data draw on Sentinel-2/i,
   /our\s+(satellite|MRV)\s+(pipeline|measurements)/i,
+  // Removed 17 Dec 2026: copy that sold satellite, NDVI, biomass and MRV data Sifr never had.
+  /soil\s+(and|&amp;|&)\s+geospatial\s+(data|layers)/i,
+  /Satellite-derived\s+soil/i,
+  /Sentinel-2\s*\+\s*field/i,
+  /Sifr's\s+geospatial\s+data\s+scope/i,
+  /MRV-grade/i,
+  /\d+m\s+resolution\s+biomass/i,
+  /بيانات\s+(?:لل|ال)تربة\s+والاستشعار/,
 ];
 
 /* Price reporting agencies whose individual prices may not be republished without a licence. */
@@ -77,6 +85,11 @@ const LICENSED_PRAS = ['Argus', 'Platts', 'S&P Global Commodity Insights', 'OPIS
  * well as the data files, which is why the first pass of this gate missed them. If any string
  * below reappears, a stale copy has been reintroduced somewhere the data files do not reach. */
 const CORRECTED_LITERALS = [
+  // 17 Dec 2026: the dryland rate was cited to Lal (2004), whose abstract gives no such range.
+  // Lal (2013), Carbon Management, gives 50 to 500 kg C/ha/yr on grazing land.
+  { bad: 'Lal (2004)',      why: 'does not give the dryland rate; cite Lal (2013), 50 to 500 kg C/ha/yr on grazing land' },
+  { bad: 'Lal, 2004',       why: 'as above' },
+  { bad: '0.1 to 0.5 tonnes', why: 'Lal (2013) gives 0.05 to 0.5 t C/ha/yr on grazing land' },
   { bad: '$107',           why: 'MEA VCM 2023 figure could not be verified; use $173.2M (2025, Grand View Research)' },
   { bad: '27% a year',     why: 'unsourced CAGR; Grand View gives 22.6% CAGR 2026-2033' },
   { bad: '~27% CAGR',      why: 'as above' },
@@ -88,6 +101,29 @@ const CORRECTED_LITERALS = [
   { bad: '$30-45',         why: 'blue carbon average is $29.72 on 0.2 Mt, SOVCM 2025' },
   { bad: 'direct air capture plus peridotite', why: '44.01 does mineralisation, not capture' },
   { bad: 'Nations tracked', requires: '>12<', why: 'coverage is 12 countries, not 14' },
+];
+
+/* The dashboard's right-hand "Soil Carbon / MENA Deep Intelligence" panel, removed 17 Dec 2026.
+ * It showed "8.4M tCO2e SOC monitored, YTD, across 14 countries", a per-country "tracked
+ * pipeline" (Saudi Arabia 3.2M, UAE 1.8M, Oman 1.1M, Egypt 0.9M, Jordan 0.4M), an NDVI reading
+ * of 0.42, an "indicative" market-interest bar chart, and an unused SOIL-AE price array.
+ * None had a source. Sifr has no field measurements and no MRV pipeline, and coverage is 12
+ * countries. The gate missed it because it only knew the 8 Jul fabrications by name, so these
+ * patterns describe the panel's shape as well as its words. */
+const REMOVED_SOIL_PANEL = [
+  { re: /Total\s+SOC\s+Monitored/i,                 why: 'Sifr monitors no soil organic carbon' },
+  { re: /(?<![$€£\d.])\b8\.4\s?M\b/,                  why: 'the invented "8.4M tCO2e monitored" headline' },
+  { re: /across\s+14\s+countries/i,                 why: 'coverage is 12 countries, not 14' },
+  { re: /tracked\s+pipeline\s+by\s+country/i,       why: 'Sifr tracks no soil carbon pipeline; the per-country tonnages were invented' },
+  { re: /MENA\s+deep\s+intelligence/i,              why: 'header of the removed soil panel' },
+  { re: /carbon\s+market\s+interest/i,              why: 'the "indicative" interest chart had no data behind it' },
+  { re: /NDVI[\s\S]{0,120}?\b0\.\d{2}\b/,           why: 'an NDVI reading is a satellite measurement Sifr does not make' },
+  { re: /['"]SOIL-[A-Z]{2,}['"]/,                   why: 'invented soil credit price symbol (was SOIL-AE at 24.80)' },
+  { re: /['"]VCS-MENA['"]/,                         why: 'invented price symbol (was VCS-MENA at 18.20)' },
+  // Shape of the panel: a hardcoded number inside its metric, progress or geo-cell widgets,
+  // or a bar chart whose heights are typed into the HTML rather than computed from data.
+  { re: /class="[^"]*\b(?:soil-m-value|prog-val|geo-cell-val)\b[^"]*"[^>]*>[^<]*\d/, why: 'hardcoded figure in a soil panel widget' },
+  { re: /class="bar"\s+style="height:\s*\d/,       why: 'bar chart with hand-typed heights and no data source' },
 ];
 
 /* ------------------------------------------------------------------ *
@@ -215,6 +251,11 @@ const CORRECTED_LITERALS = [
       if (re.test(txt)) fail(f, `claims a measurement capability Sifr does not have (matched ${re}).`);
     });
 
+    REMOVED_SOIL_PANEL.forEach((c) => {
+      const m = txt.match(c.re);
+      if (m) fail(f, `contains "${m[0].replace(/\s+/g, ' ').slice(0, 60)}" from the soil panel removed on 17 Dec 2026: ${c.why}. Source it or leave it out.`);
+    });
+
     // Prose, JSON-LD and stat tiles carry copies of the data. Stale copies are still lies.
     CORRECTED_LITERALS.forEach((c) => {
       const isSelf = f === 'tools/verify-data.js';
@@ -242,6 +283,12 @@ const CORRECTED_LITERALS = [
   if (!/src="market-data\.js"/.test(idx)) fail('index.html', 'does not load market-data.js but displays reference prices');
   const priceRowLiterals = idx.match(/class="pr-price[^"]*">\s*[$€]/g);
   if (priceRowLiterals) fail('index.html', `${priceRowLiterals.length} hardcoded price literal(s) in .pr-price. Render from SIFR_MARKET instead.`);
+
+  // Random numbers on a page are how fake "live" activity gets made. Sifr shows reference data,
+  // not a feed, so nothing on the site has a reason to call Math.random (removed 17 Dec 2026).
+  files.forEach((f) => {
+    if (/Math\.random\s*\(/.test(read(f))) fail(f, 'calls Math.random. Do not simulate live market activity; Sifr shows dated reference data.');
+  });
 
   // Any tC/ha figure outside the schematic is a measurement claim.
   files.forEach((f) => {
